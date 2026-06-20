@@ -22,10 +22,47 @@ app.use('/api/gemini', chatRoutes);
 
 async function initDb() {
   try {
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS users (
+        id SERIAL PRIMARY KEY,
+        email TEXT UNIQUE NOT NULL,
+        password_hash TEXT NOT NULL,
+        name TEXT,
+        created_at TIMESTAMP DEFAULT now()
+      )
+    `);
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS products (
+        id SERIAL PRIMARY KEY,
+        sku TEXT NOT NULL,
+        variant TEXT,
+        stock INTEGER DEFAULT 0,
+        category VARCHAR(100) DEFAULT 'Umum',
+        price NUMERIC(12,2) DEFAULT 0,
+        min_stock INTEGER DEFAULT 10,
+        created_at TIMESTAMP DEFAULT now()
+      )
+    `);
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS transactions (
+        id SERIAL PRIMARY KEY,
+        product_id INTEGER REFERENCES products(id),
+        sku TEXT,
+        variant TEXT,
+        qty INTEGER NOT NULL,
+        type TEXT NOT NULL,
+        note TEXT,
+        date DATE,
+        created_at TIMESTAMP DEFAULT now()
+      )
+    `);
     await db.query(`ALTER TABLE products ADD COLUMN IF NOT EXISTS category VARCHAR(100) DEFAULT 'Umum'`);
     await db.query(`ALTER TABLE products ADD COLUMN IF NOT EXISTS price NUMERIC(12,2) DEFAULT 0`);
     await db.query(`ALTER TABLE products ADD COLUMN IF NOT EXISTS min_stock INTEGER DEFAULT 10`);
-    console.log('DB columns ensured');
+    await db.query(`ALTER TABLE transactions ADD COLUMN IF NOT EXISTS sku TEXT`);
+    await db.query(`ALTER TABLE transactions ADD COLUMN IF NOT EXISTS variant TEXT`);
+    await db.query(`ALTER TABLE transactions ADD COLUMN IF NOT EXISTS date DATE`);
+    console.log('DB init done');
   } catch (e) {
     console.error('DB init error:', e.message);
   }
