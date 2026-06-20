@@ -1,10 +1,18 @@
 <template>
   <div class="page-topbar">
-    <span class="text-sm text-slate-500">{{ title }}</span>
+    <div class="flex items-center gap-3">
+      <!-- Hamburger (mobile only) -->
+      <button @click="sidebarState.open = true" class="md:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <span class="text-sm text-slate-500">{{ title }}</span>
+    </div>
 
     <div class="flex items-center gap-3">
       <!-- Sistem Aktif -->
-      <div class="flex items-center gap-2">
+      <div class="hidden sm:flex items-center gap-2">
         <div class="w-2 h-2 rounded-full bg-green-500"></div>
         <span class="text-sm text-slate-600">Sistem Aktif</span>
       </div>
@@ -13,12 +21,12 @@
       <div class="relative" ref="profileRef">
         <button
           @click="open = !open"
-          class="flex items-center gap-2.5 pl-3 border-l border-slate-200 hover:opacity-80 transition-opacity"
+          class="flex items-center gap-2 pl-3 border-l border-slate-200 hover:opacity-80 transition-opacity"
         >
           <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-sm font-bold shrink-0">
             {{ initial }}
           </div>
-          <div class="text-left">
+          <div class="text-left hidden sm:block">
             <div class="text-sm font-medium text-slate-800 leading-tight">{{ userName }}</div>
             <div class="text-xs text-slate-400 leading-tight">{{ userEmail }}</div>
           </div>
@@ -60,6 +68,8 @@
 </template>
 
 <script>
+import { sidebarState } from '../sidebarState';
+
 export default {
   props: {
     title: { type: String, required: true }
@@ -74,7 +84,7 @@ export default {
         if (email) name = email.split('@')[0];
       } catch {}
     }
-    return { open: false, userName: name, userEmail: email };
+    return { open: false, userName: name, userEmail: email, sidebarState };
   },
   computed: {
     initial() {

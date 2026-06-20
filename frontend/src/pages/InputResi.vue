@@ -26,8 +26,9 @@
           </div>
 
           <!-- Rows -->
-          <div class="space-y-3 mb-4">
-            <div v-for="(row, idx) in rows" :key="row.id" class="grid gap-3" style="grid-template-columns: 2fr 1.5fr 80px 1fr 36px">
+          <div class="overflow-x-auto mb-4">
+          <div class="space-y-3 min-w-[600px]">
+            <div v-for="(row, idx) in rows" :key="row.id" class="grid gap-3 min-w-[600px]" style="grid-template-columns: 2fr 1.5fr 80px 1fr 36px">
               <div>
                 <label class="block text-xs font-medium text-slate-500 mb-1">SKU *</label>
                 <select v-model="row.sku" @change="onSkuChange(row)" class="w-full">
@@ -58,6 +59,7 @@
                 </button>
               </div>
             </div>
+          </div>
           </div>
 
           <div class="flex items-center justify-between">

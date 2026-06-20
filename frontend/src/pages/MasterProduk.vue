@@ -27,7 +27,7 @@
         </div>
 
         <!-- Product Table -->
-        <div class="card overflow-hidden">
+        <div class="card overflow-x-auto">
           <table class="w-full text-sm table-fixed">
             <thead>
               <tr class="border-b border-slate-100">

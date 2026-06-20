@@ -5,7 +5,7 @@
       <TopBar title="Manajemen Stok" />
 
       <!-- Sticky sub-header -->
-      <div class="sticky top-16 z-20 bg-slate-50 px-8 pt-8 pb-4 border-b border-slate-100">
+      <div class="sticky top-16 z-20 bg-slate-50 px-4 md:px-8 pt-6 md:pt-8 pb-4 border-b border-slate-100">
         <div class="flex justify-between items-start mb-5">
           <div>
             <h1 class="text-2xl font-bold text-slate-900">Manajemen Stok</h1>
@@ -62,7 +62,7 @@
         </div>
 
         <!-- Ringkasan Stok Tab -->
-        <div v-if="activeTab === 'ringkasan'" class="card overflow-hidden">
+        <div v-if="activeTab === 'ringkasan'" class="card overflow-x-auto">
           <table class="w-full text-sm table-fixed">
             <thead>
               <tr class="border-b border-slate-100">
@@ -129,7 +129,7 @@
         </div>
 
         <!-- Riwayat Transaksi Tab -->
-        <div v-if="activeTab === 'riwayat'" class="card overflow-hidden">
+        <div v-if="activeTab === 'riwayat'" class="card overflow-x-auto">
           <table class="w-full text-sm">
             <thead>
               <tr class="border-b border-slate-100">
