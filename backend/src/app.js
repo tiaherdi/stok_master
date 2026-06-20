@@ -8,7 +8,10 @@ const productRoutes = require('./routes/products');
 const transactionsRoutes = require('./routes/transactions');
 const chatRoutes = require('./routes/chat');
 
-app.use(cors({ origin: 'http://localhost:5173' }));
+const allowedOrigins = process.env.CORS_ORIGIN
+  ? process.env.CORS_ORIGIN.split(',')
+  : ['http://localhost:5173'];
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 app.use('/api/auth', authRoutes);
